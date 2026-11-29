@@ -1,0 +1,31 @@
+managed implementation in class zbp_i_cost_cluster unique;
+strict ( 2 );
+
+define behavior for ZI_COST_CLUSTER //alias <alias_name>
+persistent table zcd_cost_cluster
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( readonly : update ) CostCenter, ClusterCode;
+  field ( readonly ) CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChanged;
+
+  mapping for zcd_cost_cluster
+  {
+    CostCenter       = cost_center;
+    ClusterCode      = cluster_code;
+    CostCenterDesc   = cost_center_desc;
+    ClusterName      = cluster_name;
+    FromDate         = from_date;
+    ToDate           = to_date;
+    IsActive         = is_active;
+    CreatedBy        = created_by;
+    CreatedAt        = created_at;
+    LastChangedBy    = last_changed_by;
+    LastChangedAt    = last_changed_at;
+    LocalLastChanged = local_last_changed;
+  }
+}

@@ -1,0 +1,33 @@
+managed implementation in class zbp_i_buffer_days unique;
+strict ( 2 );
+
+define behavior for ZI_BUFFER_DAYS alias BufferDays
+persistent table zcd_buffer_days
+lock master
+etag master LocalLastChanged
+authorization master ( global )
+{
+  create;
+  update;
+  delete;
+
+  field ( readonly : update ) DocNo;
+  field ( readonly ) CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChanged;
+
+  mapping for zcd_buffer_days
+  {
+    DocNo            = doc_no;
+    FromDate         = from_date;
+    ToDate           = to_date;
+    BufferDay1       = buffer_day1;
+    BufferDay2       = buffer_day2;
+    BufferDay3       = buffer_day3;
+    BufferDay4       = buffer_day4;
+    BufferDay5       = buffer_day5;
+    CreatedBy        = created_by;
+    CreatedAt        = created_at;
+    LastChangedBy    = last_changed_by;
+    LastChangedAt    = last_changed_at;
+    LocalLastChanged = local_last_changed;
+  }
+}

@@ -1,0 +1,11 @@
+@EndUserText.label: 'Service Definition for BP Group Mapping'
+define service ZSD_BP_ITEM_GRP_MAP {
+  expose ZC_BP_ITEM_GRP_MAP  as ZBP_ITEM_GRP_MAP;
+  expose ZC_BUFFER_DAYS      as ZBUFFER_DAYS;
+  expose ZC_BASIC_DISCOUNT   as ZBASIC_DISCOUNT;
+  expose ZC_ADDL_DISCOUNT    as ZADDL_DISCOUNT;
+  expose ZC_COST_CLUSTER     as ZCOST_CLUSTER;
+  expose ZC_SEQ_BTN          as ZSEQ_BTN;
+  expose ZC_VKC_FullySettled as ZFullySettled;
+  expose ZC_SETTLED_VFY      as ZSettledVerified;
+}

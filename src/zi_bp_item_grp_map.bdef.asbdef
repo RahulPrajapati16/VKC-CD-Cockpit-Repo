@@ -1,0 +1,40 @@
+managed implementation in class zbp_i_bp_item_grp_map unique;
+strict ( 2 );
+//with draft;
+
+define behavior for ZI_BP_ITEM_GRP_MAP alias BPMapping
+persistent table zcd_bp_grp_map
+//draft table zcd_bp_grp_map_d
+lock master
+//total etag LastChangedAt
+etag master LocalLastChanged
+authorization master ( global )
+{
+  create;
+  update;
+  delete;
+
+//  draft action Edit;
+//  draft action Activate optimized;
+//  draft action Discard;
+//  draft action Resume;
+//  draft determine action Prepare;
+
+field ( readonly : update ) CardCode, GroupCode;
+  field ( readonly ) CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChanged;
+
+  mapping for zcd_bp_grp_map
+  {
+    CardCode         = card_code;
+    GroupCode        = group_code;
+    CardName         = card_name;
+    GroupName        = group_name;
+    DueDays          = due_days;
+    IsActive         = is_active;
+    CreatedBy        = created_by;
+    CreatedAt        = created_at;
+    LastChangedBy    = last_changed_by;
+    LastChangedAt    = last_changed_at;
+    LocalLastChanged = local_last_changed;
+  }
+}

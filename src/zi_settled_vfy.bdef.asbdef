@@ -1,0 +1,86 @@
+managed implementation in class zbp_i_settled_vfy unique;
+strict ( 2 );
+
+define behavior for ZI_SETTLED_VFY alias SettledVfy
+persistent table zcd_settled_vfy
+with additional save
+lock master
+etag master LocalLastChanged
+authorization master ( global )
+{
+  create;
+  update;
+  delete;
+
+  field ( readonly : update ) CompanyCode, ClearingFiscalYear, ClearingDocument, LineFiscalYear, LineDocument, LineItem;
+  //field ( readonly ) VerifiedAt, VerifiedBy, LocalLastChanged;
+
+  //action ( features : instance ) postCreditNote result [1] $self;
+  //  action postCreditNote result [1] $self;
+  //  determination postJournalEntry on save { field CdStatus; }
+
+  action postCreditNote result [1] $self;
+  determination postJournalEntry on save { create; update; }
+
+  mapping for zcd_settled_vfy
+    {
+      CompanyCode                   = company_code;
+      ClearingFiscalYear            = clear_fiscal_year;
+      ClearingDocument              = clearing_document;
+      LineFiscalYear                = line_fiscal_year;
+      LineDocument                  = line_document;
+      LineItem                      = line_item;
+      CustomerCode                  = customer_code;
+      CustomerName                  = customer_name;
+      CustomerState                 = customer_state;
+      ReceiptDocNo                  = receipt_doc_no;
+      ManualReconcilationNumber     = manual_reconcil_no;
+      SalesReturnNumber             = sales_return_no;
+      ReceiptSettlementDate         = receipt_settle_date;
+      CompanyCodeCurrency           = company_code_curr;
+      ReceiptAmount                 = receipt_amount;
+      BillingDocReferenceDoc        = billing_doc_ref;
+      InvDate                       = inv_date;
+      DueDate                       = due_date;
+      ManualDueDays                 = manual_due_days;
+      ManualDueDate                 = manual_due_date;
+      JournalEntryType              = je_type;
+      JournalEntryTypeName          = je_type_name;
+      BusinessPlace                 = business_place;
+      InvDocNo                      = inv_doc_no;
+      InvAmountBeforeTax            = inv_amt_before_tax;
+      InvoiceAmount                 = invoice_amount;
+      InvoiceBalanceAmount          = invoice_balance_amt;
+      SettledAgainstInvoices        = settled_vs_inv;
+      SettledAgainstCreditNote      = settled_vs_cn;
+      JournalEntryAdjusted          = je_adjusted;
+      PaymentOnAccount              = payment_on_account;
+      EarlierOnAccountAdjusted      = earlier_on_account;
+      OnAccountManualReconciliation = on_account_recon;
+      SalesReturn                   = sales_return;
+      ClearingJE                    = clearing_je;
+      LastSettlementDate            = last_settle_date;
+      DateTakenForSettlement        = date_taken_settle;
+      LocalLastChanged              = local_last_changed;
+      VerifiedAt                    = verified_at;
+      VerifiedBy                    = verified_by;
+      BasicDiscount                 = basic_discount;
+      UpdatedBasicDiscount          = updated_basic_disc;
+      IsVerified                    = is_verified;
+      IsManualBasic                 = is_manual_basic;
+      IsManualVerified              = is_manual_vfy;
+      ClusterGrp                    = cluster_grp;
+      ManualCluster                 = manual_cluster;
+      IsClusterChanged              = is_cluster_changed;
+      IsClusterVerified             = is_cluster_vfy;
+      AddDiscount                   = add_discount;
+      ManualAddDiscount             = manual_add_discount;
+      IsManualAdd                   = is_manual_add;
+      IsAddVerified                 = is_add_vfy;
+      CdDocNo                       = cd_doc_no;
+      CdFiscalYear                  = cd_fiscal_year;
+      CdPostingDate                 = cd_posting_date;
+      CdStatus                      = cd_status;
+      inv_discount                  = inv_discount;
+    }
+}

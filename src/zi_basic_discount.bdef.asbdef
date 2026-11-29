@@ -1,0 +1,36 @@
+managed implementation in class zbp_i_basic_discount unique;
+strict ( 2 );
+
+define behavior for ZI_BASIC_DISCOUNT alias BasicDiscount
+persistent table zcd_basic_disc
+lock master
+etag master LocalLastChanged
+authorization master ( global )
+{
+  create;
+  update;
+  delete;
+
+  field ( readonly : update ) DocNo, StateCode, GroupCode;
+  field ( readonly ) CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChanged;
+
+  mapping for zcd_basic_disc
+  {
+    DocNo            = doc_no;
+    StateCode        = state_code;
+    GroupCode        = group_code;
+    FromDate         = from_date;
+    ToDate           = to_date;
+    GroupName        = group_name;
+    Discount1        = discount1;
+    Discount2        = discount2;
+    Discount3        = discount3;
+    Discount4        = discount4;
+    Discount5        = discount5;
+    CreatedBy        = created_by;
+    CreatedAt        = created_at;
+    LastChangedBy    = last_changed_by;
+    LastChangedAt    = last_changed_at;
+    LocalLastChanged = local_last_changed;
+  }
+}

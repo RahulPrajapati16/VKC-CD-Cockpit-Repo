@@ -1,0 +1,30 @@
+managed implementation in class zbp_i_seq_btn unique;
+strict ( 2 );
+
+define behavior for ZI_SEQ_BTN alias SeqBtn
+persistent table zcd_seq_btn
+lock master
+etag master LocalLastChanged
+authorization master ( global )
+{
+  create;
+  update;
+  delete;
+
+  field ( readonly : update ) BtnId;
+  field ( readonly ) CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChanged;
+
+  mapping for zcd_seq_btn
+    {
+      BtnId            = btn_id;
+      SeqNum           = seq_num;
+      BtnName          = btn_name;
+      BtnDesc          = btn_desc;
+      IsActive         = is_active;
+      CreatedBy        = created_by;
+      CreatedAt        = created_at;
+      LastChangedBy    = last_changed_by;
+      LastChangedAt    = last_changed_at;
+      LocalLastChanged = local_last_changed;
+    }
+}
