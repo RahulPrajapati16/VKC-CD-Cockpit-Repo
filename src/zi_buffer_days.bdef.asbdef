@@ -24,6 +24,11 @@ authorization master ( global )
     BufferDay3       = buffer_day3;
     BufferDay4       = buffer_day4;
     BufferDay5       = buffer_day5;
+    BufferDay6       = buffer_day6;
+    BufferDay7       = buffer_day7;
+    BufferDay8       = buffer_day8;
+    BufferDay9       = buffer_day9;
+    BufferDay10      = buffer_day10;
     CreatedBy        = created_by;
     CreatedAt        = created_at;
     LastChangedBy    = last_changed_by;

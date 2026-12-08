@@ -11,6 +11,11 @@ define root view entity ZI_BUFFER_DAYS
       buffer_day3        as BufferDay3,
       buffer_day4        as BufferDay4,
       buffer_day5        as BufferDay5,
+      buffer_day6        as BufferDay6,
+      buffer_day7        as BufferDay7,
+      buffer_day8        as BufferDay8,
+      buffer_day9        as BufferDay9,
+      buffer_day10       as BufferDay10,
 
       @Semantics.user.createdBy: true
       created_by         as CreatedBy,

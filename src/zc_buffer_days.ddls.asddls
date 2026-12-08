@@ -37,6 +37,21 @@ define root view entity ZC_BUFFER_DAYS
   @UI.lineItem: [{ position: 80 }]
   BufferDay5,
 
+  @UI.lineItem: [{ position: 90 }]
+  BufferDay6,
+
+  @UI.lineItem: [{ position: 100 }]
+  BufferDay7,
+
+  @UI.lineItem: [{ position: 110 }]
+  BufferDay8,
+
+  @UI.lineItem: [{ position: 120 }]
+  BufferDay9,
+
+  @UI.lineItem: [{ position: 130 }]
+  BufferDay10,
+
   CreatedBy,
   CreatedAt,
   LastChangedBy,

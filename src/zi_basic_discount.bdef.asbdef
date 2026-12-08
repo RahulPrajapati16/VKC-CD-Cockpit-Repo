@@ -27,6 +27,11 @@ authorization master ( global )
     Discount3        = discount3;
     Discount4        = discount4;
     Discount5        = discount5;
+    Discount6        = discount6;
+    Discount7        = discount7;
+    Discount8        = discount8;
+    Discount9        = discount9;
+    Discount10       = discount10;
     CreatedBy        = created_by;
     CreatedAt        = created_at;
     LastChangedBy    = last_changed_by;

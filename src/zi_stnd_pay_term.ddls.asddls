@@ -9,9 +9,11 @@ define view entity zi_stnd_pay_term
                                                                  and BI.BillingDocumentItem       = '000010'
                                                                  and BI.SalesDocumentItemCategory = 'TAN'
 
-    left outer join       I_BillingDocumentItemPrcgElmnt as prcd on  prcd.BillingDocument = BD.BillingDocument
-                                                                 and (prcd.ConditionType   = 'ZDI1' 
-                                                                 or   prcd.ConditionType   = 'ZHID')
+    left outer join       I_BillingDocumentItemPrcgElmnt as prcd on prcd.BillingDocument = BD.BillingDocument
+                                                                 and(
+                                                                   prcd.ConditionType    = 'ZDI1'
+                                                                   or prcd.ConditionType = 'ZHID'
+                                                                 )
 
     left outer join       I_Customer                     as C    on C.Customer = BI.PayerParty
 
@@ -23,6 +25,11 @@ define view entity zi_stnd_pay_term
   /////////////////////// For Due Days 18/11/2026 //////////////////////////////
     left outer join       ZI_BP_ITEM_GRP_MAP             as bp   on  bp.CardCode  = BI.PayerParty
                                                                  and bp.GroupCode = BI.MaterialGroup
+                                                                 and bp.IsActive  = 'X'
+  //////////////////////////////////////////////////////////////////////////////
+
+  ///////////////// For BAsic Discount Applicable Field 08/12/2026 /////////////
+    left outer join       I_SalesDocument                as sd   on sd.SalesDocument = BI.SalesDocument
   //////////////////////////////////////////////////////////////////////////////
 
 {
@@ -30,10 +37,10 @@ define view entity zi_stnd_pay_term
   key BI.BillingDocumentItem,
 
 
-  key BI.PayerParty             as CardCode,
-  key BI.MaterialGroup          as GroupCode,
-      C.CustomerName            as CardName,
-      PG.ProductGroupName       as GroupName,
+  key BI.PayerParty                 as CardCode,
+  key BI.MaterialGroup              as GroupCode,
+      C.CustomerName                as CardName,
+      PG.ProductGroupName           as GroupName,
 
       /////////////////////////////////////////////////////
       case
@@ -41,21 +48,27 @@ define view entity zi_stnd_pay_term
           then bp.DueDays
         else
           cast(PT.CashDiscount1Days as abap.int4)      //For Due Days 18/11/2026
-      end                       as DueDays,
+      end                           as DueDays,
 
       //      PT.CashDiscount1Days as DueDays
       ///////////////////////////////////////////////////////
 
-      cast('X' as abap.char(1)) as IsActive,
+      cast('X' as abap.char(1))     as IsActive,
       PT.PaymentTerms,
 
       BD.CustomerPaymentTerms,
       PT.CashDiscount2Days,
-      PT.NetPaymentDays         as PaymentDays,
+      PT.NetPaymentDays             as PaymentDays,
 
       @Semantics.amount.currencyCode: 'TransactionCurrency'
-      sum(prcd.ConditionAmount) as Inv_Discount,
-      prcd.TransactionCurrency  as TransactionCurrency
+      sum(prcd.ConditionAmount)     as Inv_Discount,
+      prcd.TransactionCurrency      as TransactionCurrency,
+
+///////////////// For BAsic Discount Applicable Field 08/12/2026 //////////////
+      BI.SalesDocument              as SalesDocument,
+      sd.YY1_BasicDiscountApply_SDH as BasicDiscApply
+//////////////////////////////////////////////////////////////////////////////
+
 }
 group by
   BD.BillingDocument,
@@ -70,4 +83,6 @@ group by
   BD.CustomerPaymentTerms,
   PT.CashDiscount2Days,
   PT.NetPaymentDays,
-  prcd.TransactionCurrency
+  prcd.TransactionCurrency,
+  BI.SalesDocument,
+  sd.YY1_BasicDiscountApply_SDH

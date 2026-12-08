@@ -35,7 +35,6 @@
       </RSIMP>
       <RSIMP>
        <PARAMETER>IV_GL_ACC</PARAMETER>
-       <DEFAULT>&apos;0052400012&apos;</DEFAULT>
        <OPTIONAL>X</OPTIONAL>
        <TYP>SAKNR</TYP>
       </RSIMP>

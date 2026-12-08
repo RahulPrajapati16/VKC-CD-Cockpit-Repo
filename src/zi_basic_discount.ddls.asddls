@@ -14,6 +14,11 @@ define root view entity ZI_BASIC_DISCOUNT
       discount3          as Discount3,
       discount4          as Discount4,
       discount5          as Discount5,
+      discount6          as Discount6,
+      discount7          as Discount7,
+      discount8          as Discount8,
+      discount9          as Discount9,
+      discount10         as Discount10,
 
       @Semantics.user.createdBy: true
       created_by         as CreatedBy,

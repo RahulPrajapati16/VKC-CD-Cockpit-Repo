@@ -20,6 +20,7 @@ authorization master ( global )
   //  determination postJournalEntry on save { field CdStatus; }
 
   action postCreditNote result [1] $self;
+  static action postCreditNoteBulk parameter ZA_CD_POST_PARAM;
   determination postJournalEntry on save { create; update; }
 
   mapping for zcd_settled_vfy

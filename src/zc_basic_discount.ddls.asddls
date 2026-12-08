@@ -46,6 +46,21 @@ define root view entity ZC_BASIC_DISCOUNT
   @UI.lineItem: [{ position: 110 }]
   Discount5,
 
+  @UI.lineItem: [{ position: 120 }]
+  Discount6,
+
+  @UI.lineItem: [{ position: 130 }]
+  Discount7,
+
+  @UI.lineItem: [{ position: 140 }]
+  Discount8,
+
+  @UI.lineItem: [{ position: 150 }]
+  Discount9,
+
+  @UI.lineItem: [{ position: 160 }]
+  Discount10,
+
   CreatedBy,
   CreatedAt,
   LastChangedBy,

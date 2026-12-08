@@ -7,4 +7,5 @@ define behavior for ZC_SETTLED_VFY alias SettledVfy
   use update;
   use delete;
   use action postCreditNote;
+  use action postCreditNoteBulk;
 }

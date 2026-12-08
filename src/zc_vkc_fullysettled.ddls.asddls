@@ -120,8 +120,9 @@ define view entity ZC_VKC_FullySettled
                                             and V.LineDocument       = M.LineDocument
                                             and V.LineItem           = M.LineItem
 
-  // header of the invoice (company code + document number + posting date = Inv Date): used to find cancelled documents
+  // header of the invoice (company code + fiscal year + document number + posting date = Inv Date): used to find cancelled documents
     left outer join I_JournalEntry    as H  on  H.CompanyCode        = M.CompanyCode
+                                            and H.FiscalYear         = M.LineFiscalYear
                                             and H.AccountingDocument = M.InvDocNo
                                             and H.PostingDate        = M.InvDate
 
@@ -199,10 +200,21 @@ define view entity ZC_VKC_FullySettled
 
       @EndUserText.label: 'Invoice Balance Amount'
       @Semantics.amount.currencyCode: 'CompanyCodeCurrency'
-      //      M.InvoiceBalanceAmount          as InvoiceBalanceAmount,   // 21/11/2026
       case
-        when M.SalesReturnNumber is not initial
-          then cast( M.InvAmountBeforeTax - BD.TotalNetAmount as abap.curr( 15, 2 ))
+        when M.SalesReturnNumber is not initial and BD.TotalNetAmount is not null
+          then cast( M.InvAmountBeforeTax - BD.TotalNetAmount as abap.curr( 15, 2 ) )
+        when ( M.SalesReturn > 0 or M.SettledAgainstCreditNote > 0 )
+         and M.InvAmountBeforeTax is not null and M.InvAmountBeforeTax > 0
+         and M.InvoiceAmount is not null and M.InvoiceAmount > 0
+          then cast(
+            cast( M.InvAmountBeforeTax as abap.dec(17,4) )
+            - (
+              cast( case when M.SalesReturn > 0 then M.SalesReturn else M.SettledAgainstCreditNote end as abap.dec(17,4) )
+              * cast( M.InvAmountBeforeTax as abap.dec(17,4) )
+              / cast( M.InvoiceAmount as abap.dec(17,4) )
+            )
+            as abap.curr( 15, 2 )
+          )
         else M.InvoiceBalanceAmount
       end                             as InvoiceBalanceAmount,
 
@@ -226,9 +238,16 @@ define view entity ZC_VKC_FullySettled
       @EndUserText.label: 'On Account Manual reconciliation'
       @Semantics.amount.currencyCode: 'CompanyCodeCurrency'
       M.OnAccountManualReconciliation as OnAccountManualReconciliation,
+
+
+      // @EndUserText.label: 'Sales Return'
+      // @Semantics.amount.currencyCode: 'CompanyCodeCurrency'
+      // M.SalesReturn                   as SalesReturn,
+
       @EndUserText.label: 'Sales Return'
       @Semantics.amount.currencyCode: 'CompanyCodeCurrency'
-      M.SalesReturn                   as SalesReturn,
+      BD.TotalNetAmount               as SalesReturn,
+
       @EndUserText.label: 'Clearing JE'
       M.ClearingJE                    as ClearingJE,
       @EndUserText.label: 'Last settlement date'
@@ -238,7 +257,13 @@ define view entity ZC_VKC_FullySettled
 
 
       @Semantics.amount.currencyCode: 'CompanyCodeCurrency'
-      PT.Inv_Discount                 as Inv_Discount
+      PT.Inv_Discount                 as Inv_Discount,
+
+      ///////////////// For BAsic Discount Applicable Field 08/12/2026 //////////////
+      @EndUserText.label: 'Sales Document'
+      PT.SalesDocument                as salesDocument,
+      PT.BasicDiscApply               as BasicDiscApply
+      //////////////////////////////////////////////////////////////////////////////
 }
 where
 
@@ -298,7 +323,16 @@ where
     or     H.ReverseDocument             =  ''
   )
   and      M.JournalEntryType            =  'RV'
-//  and(
-//           M.InvoiceBalanceAmount        is null
-//    or     M.InvoiceBalanceAmount        =  0
-//  )
+  //  and(
+  //           M.InvoiceBalanceAmount        is null
+  //    or     M.InvoiceBalanceAmount        =  0
+  //  )
+
+  ///////////////// For BAsic Discount Applicable Field 08/12/2026 //////////////
+  and(
+           PT.BasicDiscApply             is initial
+    or     PT.BasicDiscApply             =  ''
+    or     PT.BasicDiscApply             =  'Yes'
+    or     PT.BasicDiscApply             =  'YES'
+  )
+//////////////////////////////////////////////////////////////////////////////

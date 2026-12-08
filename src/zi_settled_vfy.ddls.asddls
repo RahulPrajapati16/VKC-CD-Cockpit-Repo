@@ -243,10 +243,23 @@ define root view entity ZI_SETTLED_VFY
       vfy.cd_status                                  as CdStatus,
       
       @Semantics.amount.currencyCode: 'CompanyCodeCurrency'
-      case 
-        when vfy.sales_return_no is not initial 
+      case
+        when vfy.sales_return_no is not initial
+         and vfy.invoice_balance_amt is not null and vfy.invoice_balance_amt > 0
           then vfy.invoice_balance_amt
-        else vfy.inv_amt_before_tax  
+        when ( vfy.sales_return > 0 or vfy.settled_vs_cn > 0 )
+         and vfy.inv_amt_before_tax is not null and vfy.inv_amt_before_tax > 0
+         and vfy.invoice_amount is not null and vfy.invoice_amount > 0
+          then cast(
+            cast( vfy.inv_amt_before_tax as abap.dec(17,4) )
+            - (
+              cast( case when vfy.sales_return > 0 then vfy.sales_return else vfy.settled_vs_cn end as abap.dec(17,4) )
+              * cast( vfy.inv_amt_before_tax as abap.dec(17,4) )
+              / cast( vfy.invoice_amount as abap.dec(17,4) )
+            )
+            as abap.curr(15,2)
+          )
+        else vfy.inv_amt_before_tax
       end                                            as disc_app_amt,
       
       @Semantics.amount.currencyCode: 'CompanyCodeCurrency'
