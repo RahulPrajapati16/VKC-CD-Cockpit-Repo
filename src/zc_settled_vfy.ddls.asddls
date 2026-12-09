@@ -35,6 +35,7 @@ define root view entity ZC_SETTLED_VFY
       JournalEntryType,
       JournalEntryTypeName,
       BusinessPlace,
+      ManualBusinessPlace,
       InvDocNo,
       @Semantics.amount.currencyCode: 'CompanyCodeCurrency'
       InvAmountBeforeTax,

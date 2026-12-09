@@ -48,6 +48,7 @@ authorization master ( global )
       JournalEntryType              = je_type;
       JournalEntryTypeName          = je_type_name;
       BusinessPlace                 = business_place;
+      ManualBusinessPlace           = manual_business_place;
       InvDocNo                      = inv_doc_no;
       InvAmountBeforeTax            = inv_amt_before_tax;
       InvoiceAmount                 = invoice_amount;

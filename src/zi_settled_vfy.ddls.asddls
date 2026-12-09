@@ -164,6 +164,7 @@ define root view entity ZI_SETTLED_VFY
       vfy.je_type                                    as JournalEntryType,
       vfy.je_type_name                               as JournalEntryTypeName,
       vfy.business_place                             as BusinessPlace,
+      vfy.manual_business_place                      as ManualBusinessPlace,
       vfy.inv_doc_no                                 as InvDocNo,
       
       @Semantics.amount.currencyCode: 'CompanyCodeCurrency'     

@@ -174,6 +174,8 @@ define view entity ZC_VKC_FullySettled
       M.JournalEntryTypeName          as JournalEntryTypeName,
       @EndUserText.label: 'Business Place'
       M.BusinessPlace                 as BusinessPlace,
+      @EndUserText.label: 'Manual Business Place'
+      V.ManualBusinessPlace           as ManualBusinessPlace,
       @EndUserText.label: 'Inv Doc No'
       M.InvDocNo                      as InvDocNo,
 
@@ -262,7 +264,11 @@ define view entity ZC_VKC_FullySettled
       ///////////////// For BAsic Discount Applicable Field 08/12/2026 //////////////
       @EndUserText.label: 'Sales Document'
       PT.SalesDocument                as salesDocument,
-      PT.BasicDiscApply               as BasicDiscApply
+      PT.BasicDiscApply               as BasicDiscApply,
+      //////////////////////////////////////////////////////////////////////////////
+
+      ///////////////// For Customer Group Field 09/12/2026 //////////////
+      PT.CustomerGroupName            as CustomerGroupName
       //////////////////////////////////////////////////////////////////////////////
 }
 where

@@ -29,7 +29,17 @@ define view entity zi_stnd_pay_term
   //////////////////////////////////////////////////////////////////////////////
 
   ///////////////// For BAsic Discount Applicable Field 08/12/2026 /////////////
-    left outer join       I_SalesDocument                as sd   on sd.SalesDocument = BI.SalesDocument
+    left outer join       I_SalesDocument                as SD   on SD.SalesDocument = BI.SalesDocument
+  //////////////////////////////////////////////////////////////////////////////
+
+  /////////////////////// For Customer Group Field 09/12/2026 //////////////////
+    left outer join       I_CustomerSalesArea            as CSA  on  CSA.Customer            = SD.SoldToParty
+                                                                 and CSA.SalesOrganization   = SD.SalesOrganization
+                                                                 and CSA.DistributionChannel = SD.DistributionChannel
+                                                                 and CSA.Division            = SD.OrganizationDivision
+
+    left outer join       I_CustomerGroupText            as CGT  on  CGT.CustomerGroup = CSA.CustomerGroup
+                                                                 and CGT.Language      = $session.system_language
   //////////////////////////////////////////////////////////////////////////////
 
 {
@@ -64,10 +74,15 @@ define view entity zi_stnd_pay_term
       sum(prcd.ConditionAmount)     as Inv_Discount,
       prcd.TransactionCurrency      as TransactionCurrency,
 
-///////////////// For BAsic Discount Applicable Field 08/12/2026 //////////////
+      ////// For BAsic Discount Applicable Field 08/12/2026 //////
       BI.SalesDocument              as SalesDocument,
-      sd.YY1_BasicDiscountApply_SDH as BasicDiscApply
-//////////////////////////////////////////////////////////////////////////////
+      SD.YY1_BasicDiscountApply_SDH as BasicDiscApply,
+      //////////////////////////////////////////////////////////////////////////////
+
+      ///////////////////// For Customer Group Field 09/12/2026 ////////////////////
+      CSA.CustomerGroup             as CustomerGroup,
+      CGT.CustomerGroupName         as CustomerGroupName
+      //////////////////////////////////////////////////////////////////////////////
 
 }
 group by
@@ -85,4 +100,6 @@ group by
   PT.NetPaymentDays,
   prcd.TransactionCurrency,
   BI.SalesDocument,
-  sd.YY1_BasicDiscountApply_SDH
+  SD.YY1_BasicDiscountApply_SDH,
+  CSA.CustomerGroup,
+  CGT.CustomerGroupName

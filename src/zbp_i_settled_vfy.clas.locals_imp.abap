@@ -112,13 +112,18 @@ CLASS lhc_settledvfy IMPLEMENTATION.
         ELSE ls_inv-clustergrp
       ).
 
+      DATA(lv_effective_bp_s) = COND d_journalentrypostglitemp-businessplace(
+        WHEN ls_inv-manualbusinessplace IS NOT INITIAL THEN to_upper( ls_inv-manualbusinessplace )
+        ELSE ls_inv-businessplace
+      ).
+
       zcl_cd_je_poster=>resolve_posting_defaults(
         EXPORTING
           iv_company_code   = ls_inv-companycode
           iv_inv_doc_no     = ls_inv-invdocno
           iv_fiscal_year    = ls_inv-linefiscalyear
           iv_billing_doc    = ls_inv-billingdocreferencedoc
-          iv_business_place = ls_inv-businessplace
+          iv_business_place = lv_effective_bp_s
           iv_cluster_code   = lv_cluster
         IMPORTING
           es_defaults       = ls_defaults
@@ -284,13 +289,18 @@ CLASS lhc_settledvfy IMPLEMENTATION.
         ELSE ls_inv-clustergrp
       ).
 
+      DATA(lv_effective_bp) = COND d_journalentrypostglitemp-businessplace(
+        WHEN ls_inv-manualbusinessplace IS NOT INITIAL THEN to_upper( ls_inv-manualbusinessplace )
+        ELSE ls_inv-businessplace
+      ).
+
       zcl_cd_je_poster=>resolve_posting_defaults(
         EXPORTING
           iv_company_code   = ls_inv-companycode
           iv_inv_doc_no     = ls_inv-invdocno
           iv_fiscal_year    = ls_inv-linefiscalyear
           iv_billing_doc    = ls_inv-billingdocreferencedoc
-          iv_business_place = ls_inv-businessplace
+          iv_business_place = lv_effective_bp
           iv_cluster_code   = lv_cluster
         IMPORTING
           es_defaults       = ls_defaults
@@ -307,7 +317,7 @@ CLASS lhc_settledvfy IMPLEMENTATION.
       ENDIF.
 
       DATA(lv_group_bp) = COND #(
-        WHEN ls_inv-businessplace IS NOT INITIAL THEN ls_inv-businessplace
+        WHEN lv_effective_bp IS NOT INITIAL THEN lv_effective_bp
         ELSE ls_defaults-business_place
       ).
 
